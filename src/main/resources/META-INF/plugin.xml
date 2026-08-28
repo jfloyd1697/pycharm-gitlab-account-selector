@@ -1,0 +1,52 @@
+<idea-plugin>
+    <id>gitlab.account.selector</id>
+    <name>GitLab Account Selector</name>
+
+    <description>
+        Select, display, and confirm the GitLab account used by Git repositories.
+    </description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>Git4Idea</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationConfigurable
+                id="gitlab.account.selector.settings"
+                parentId="tools"
+                displayName="GitLab Account Selector"
+                instance="gitlab.account.selector.GitLabAccountSelectorConfigurable"/>
+
+        <prePushHandler implementation="gitlab.account.selector.GitLabAccountPrePushHandler"/>
+
+    </extensions>
+
+    <actions>
+
+        <action
+                id="gitlab.account.selector.CommitIdentity"
+                class="gitlab.account.selector.GitLabCommitIdentityAction"
+                text="GitLab: none"
+                description="Current GitLab account">
+            <add-to-group group-id="Vcs.MessageActionGroup" anchor="last"/>
+        </action>
+
+        <group
+                id="gitlab.account.selector.Actions"
+                text="GitLab Account"
+                popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+
+            <action
+                    id="gitlab.account.selector.SelectGitLabAccount"
+                    class="gitlab.account.selector.SelectGitLabAccountAction"
+                    text="Select GitLab Account"
+                    description="Choose the GitLab account used for this repository"/>
+
+            <action
+                    id="gitlab.account.selector.RestoreGitLabUrls"
+                    class="gitlab.account.selector.RestoreGitLabUrlsAction"
+                    text="Restore GitLab URLs"
+                    description="Remove account usernames from HTTPS remote URLs"/>
+        </group>
+    </actions>
+</idea-plugin>
